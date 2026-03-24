@@ -1,16 +1,48 @@
-# Disk Usage Analyzer
+# disk-usage-analyzer
 
-Lists the largest immediate child directories/files inside a target path.
+A Bash utility that lists the largest items directly under a target directory using du, sort, and awk.
 
-## Features
-- Sorted descending by size
-- Adjustable result count
-- Very small and cron-safe
+## Key features
 
-## Usage
+- Target directory argument
+- Configurable result limit via LIMIT
+- Human-readable tabular output in KB
+
+## Project structure
+
+- `disk_usage_analyzer.sh` — Main shell script
+
+## Requirements
+
+- Bash
+- du
+- sort
+- awk
+
+## Setup
+
 ```bash
-LIMIT=20 ./disk_usage_analyzer.sh /var
+git clone https://github.com/biprajit007/disk-usage-analyzer.git
+cd disk-usage-analyzer
+chmod +x disk_usage_analyzer.sh
 ```
 
-## Disclaimer
-Read-only disk usage inspection.
+## Usage
+
+### Top 10 entries in current directory
+
+```bash
+./disk_usage_analyzer.sh .
+```
+
+### Limit to 20 entries
+
+```bash
+LIMIT=20 ./disk_usage_analyzer.sh /var/log
+```
+
+## Limitations / next improvements
+
+- Only inspects one directory level
+- Output unit is KB only
+- Spaces and special characters in filenames are shown as reported by du
